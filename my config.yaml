@@ -1,0 +1,43 @@
+# Pipeline Configuration
+pipeline:
+  persist_directory: "./chroma_db"
+  collection_name: "enterprise_docs"
+  batch_size: 10
+
+# File Processing
+file_processing:
+  chunk_size: 1000
+  chunk_overlap: 200
+  supported_types:
+    documents:
+      - ".pdf"
+      - ".docx"
+      - ".pptx"
+      - ".xlsx"
+      - ".txt"
+      - ".csv"
+      - ".json"
+      - ".html"
+      - ".eml"
+      - ".md"
+    media:
+      - ".mp3"
+      - ".wav"
+      - ".m4a"
+      - ".mp4"
+      - ".avi"
+      - ".mov"
+      - ".mkv"
+      - ".webm"
+
+# Media Processing
+media:
+  whisper_model_size: "base"  # options: tiny, base, small, medium, large
+  device: "auto"  # auto, cuda, cpu
+  audio_quality: "medium"  # low, medium, high
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/rag_pipeline.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
